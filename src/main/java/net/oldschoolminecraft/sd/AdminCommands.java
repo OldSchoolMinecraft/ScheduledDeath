@@ -20,14 +20,14 @@ public class AdminCommands implements CommandExecutor
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args)
     {
-        if (!(sender.hasPermission("sd.admin") || sender.isOp()))
-        {
-            sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
-            return true;
-        }
-
         if (args.length == 0)
         {
+            if (!(sender.hasPermission("sd.admin") || sender.isOp()))
+            {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
+                return true;
+            }
+
             sendMultiLine(sender,
                     String.format("&eScheduled Death &cv%s&e - &dHelp", plugin.getDescription().getVersion()),
                     "&a/sd reload - Reload config",
@@ -39,6 +39,12 @@ public class AdminCommands implements CommandExecutor
 
         if (args.length == 1 && args[0].equalsIgnoreCase("reload"))
         {
+            if (!(sender.hasPermission("sd.admin") || sender.isOp()))
+            {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
+                return true;
+            }
+
             plugin.getConfig().reload();
             Bukkit.getScheduler().cancelTask(plugin.getRestartTaskID());
             plugin.reinitializeRestartTask();
@@ -48,6 +54,12 @@ public class AdminCommands implements CommandExecutor
 
         if (args.length == 1 && args[0].equalsIgnoreCase("cancel"))
         {
+            if (!(sender.hasPermission("sd.admin") || sender.isOp()))
+            {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
+                return true;
+            }
+
             System.out.println("[Scheduled Death] The automatic restart has been cancelled by " + sender.getName());
             Bukkit.broadcastMessage(ChatColor.translateAlternateColorCodes('&', "&dThe automatic restart has been cancelled by the system administrator."));
             plugin.resetTaskTimer();
@@ -63,6 +75,12 @@ public class AdminCommands implements CommandExecutor
 
         if (args.length == 2 && args[0].equalsIgnoreCase("postpone"))
         {
+            if (!(sender.hasPermission("sd.admin") || sender.isOp()))
+            {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
+                return true;
+            }
+
             try
             {
                 Time time = Time.parseString(args[1]);
@@ -79,6 +97,12 @@ public class AdminCommands implements CommandExecutor
 
         if (args.length == 2 && args[0].equalsIgnoreCase("set"))
         {
+            if (!(sender.hasPermission("sd.admin") || sender.isOp()))
+            {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use this command!");
+                return true;
+            }
+
             try
             {
                 Time time = Time.parseString(args[1]);
