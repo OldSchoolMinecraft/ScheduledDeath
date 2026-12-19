@@ -38,7 +38,9 @@ public class ScheduledDeath extends JavaPlugin
 
     public void reinitializeRestartTask()
     {
-        restartTaskID = getServer().getScheduler().scheduleAsyncRepeatingTask(this, () ->
+        // Must run on the main thread: kicking and saving players from an async task races the server's own
+        // player saves and has caused players to be saved into each other's data files.
+        restartTaskID = getServer().getScheduler().scheduleSyncRepeatingTask(this, () ->
         {
             if (secondsTTL == (60 * 5))
             {
